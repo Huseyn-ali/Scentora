@@ -89,5 +89,64 @@ function initCollectionsPage() {
     initScrollReveals();
   }
 
-  // Category filtering and keyword search added in Commit 3.
+  let activeCategory = "all";
+
+  function applyFilters(animate = false) {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const cards = perfumesGrid.querySelectorAll(".perfume-card");
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const matchesCat = activeCategory === "all" || card.dataset.category === activeCategory;
+      const matchesQuery = query === "" || card.dataset.keywords.includes(query);
+
+      if (matchesCat && matchesQuery) {
+        card.classList.remove("hidden");
+        card.classList.add("is-visible");
+        if (animate && !prefersReducedMotion) {
+          card.classList.remove("is-filtering");
+          void card.offsetWidth;
+          card.classList.add("is-filtering");
+        }
+        visibleCount += 1;
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+
+    // Synchronize the structured HTML table with active category & search filters
+    if (tableBody) {
+      const rows = tableBody.querySelectorAll("tr");
+      rows.forEach((row) => {
+        const rowCat = row.dataset.category || "";
+        const rowText = row.textContent.toLowerCase();
+        const matchesCat = activeCategory === "all" || rowCat === activeCategory;
+        const matchesQuery = query === "" || rowText.includes(query);
+        row.classList.toggle("hidden", !(matchesCat && matchesQuery));
+      });
+    }
+
+    if (countLabel) {
+      countLabel.textContent = `Showing ${visibleCount} of ${cards.length} fragrances`;
+    }
+    if (emptyMessage) {
+      emptyMessage.classList.toggle("hidden", visibleCount > 0);
+    }
+  }
+
+  if (filterGroup) {
+    filterGroup.addEventListener("click", (event) => {
+      const btn = event.target.closest(".filter-btn");
+      if (!btn) return;
+
+      filterGroup.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.category || "all";
+      applyFilters(true);
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => applyFilters(false));
+  }
 }
