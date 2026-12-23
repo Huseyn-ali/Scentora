@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Use the Scentora Fragrance Finder to get a single tailored perfume recommendation matched to your scent family, occasion, and projection.">
+  <title>Scentora – Fragrance Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js-anim-ready");</script>
+</head>
+<body>
+  <!-- Consistent Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo" aria-label="Scentora Home">
+        <span class="brand-crest">S</span>
+        <span class="brand-text">
+          <span class="brand-name">Scentora</span>
+          <span class="brand-tagline">Find Your Signature.</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="finder.html" class="active">Fragrance Finder</a></li>
+          <li><a href="story.html">Our Story</a></li>
+          <li><a href="contact.html">Cart <span class="nav-cart-count">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow hero-stagger" style="--stagger-delay: 0ms;">Personalized Scent Matching</span>
+        <h1 class="hero-stagger" style="--stagger-delay: 60ms;">Interactive Fragrance Finder</h1>
+        <p class="hero-stagger" style="--stagger-delay: 120ms;">
+          Choose your preferred fragrance family, occasion, and projection below. Our logical scoring system evaluates
+          all 8 Scentora creations and recommends one signature perfume tailored to your profile.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container finder-layout">
+        <!-- Left: Interactive Quiz Form -->
+        <form class="finder-panel" id="finderForm" data-reveal>
+          <div class="finder-step">
+            <span class="eyebrow">Step 01</span>
+            <h3>Preferred Fragrance Family</h3>
+            <div class="choice-grid" role="radiogroup" aria-label="Preferred Fragrance Family">
+              <label class="choice-card">
+                <input type="radio" name="family" value="Woody" checked>
+                <strong>Woody</strong>
+                <span>Cedarwood, birch smoke &amp; golden amber</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="family" value="Floral">
+                <strong>Floral</strong>
+                <span>Garden rose, night jasmine &amp; soft cashmere</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="family" value="Fresh">
+                <strong>Fresh</strong>
+                <span>Sweet bergamot, sea salt &amp; crushed mint</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="family" value="Oriental">
+                <strong>Oriental</strong>
+                <span>Red saffron, aged oud &amp; spiced cinnamon</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="finder-step">
+            <span class="eyebrow">Step 02</span>
+            <h3>Preferred Occasion</h3>
+            <div class="choice-grid" role="radiogroup" aria-label="Preferred Occasion">
+              <label class="choice-card">
+                <input type="radio" name="occasion" value="Everyday" checked>
+                <strong>Everyday &amp; Office</strong>
+                <span>Polished, balanced, effortless wear</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="occasion" value="Evening">
+                <strong>Evening &amp; Formal</strong>
+                <span>Statement trail for special nights</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="occasion" value="Daytime">
+                <strong>Warm Weather &amp; Travel</strong>
+                <span>Crisp, airy, sunlit clarity</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="occasion" value="Intimate">
+                <strong>Intimate &amp; Cool Seasons</strong>
+                <span>Cozy skin-scent warmth &amp; depth</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="finder-step" style="margin-bottom: 1.25rem;">
+            <span class="eyebrow">Step 03</span>
+            <h3>Desired Projection</h3>
+            <select id="intensitySelect" class="form-control" aria-label="Desired Projection">
+              <option value="Balanced">Balanced Signature Trail</option>
+              <option value="Subtle">Subtle &amp; Close to Skin</option>
+              <option value="Rich">Rich &amp; Long-Lasting Sillage</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Find My Signature Perfume</button>
+        </form>
+
+        <!-- Right: Single Dynamic Recommendation Output -->
+        <aside class="finder-result-panel" id="finderResultPanel" data-reveal style="--reveal-delay: 100ms;">
+          <div id="finderResult" class="finder-result-card" aria-live="polite">
+            <!-- Dynamically updated with 1 perfume recommendation by js/finder.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Consistent Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 0.75rem; color: #f7f2ea;">
+            <span class="brand-crest">S</span>
+            <span class="brand-text">
+              <span class="brand-name">Scentora</span>
+              <span class="brand-tagline" style="color: #d8b56c;">Find Your Signature.</span>
+            </span>
+          </a>
+          <p style="color: #c7bfb3; font-size: 0.9rem; max-width: 340px;">
+            Small-batch luxury fragrance store blending fine botanical oils, aged woods, and modern minimalist design.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="finder.html">Fragrance Finder</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="contact.html">Cart</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Project Information</h4>
+          <ul class="footer-links">
+            <li><span style="color: #c7bfb3;">ICT Semester Project</span></li>
+            <li><span style="color: #c7bfb3;">Group 04</span></li>
+            <li><span style="color: #c7bfb3;">EE 25 B</span></li>
+            <li><span style="color: #c7bfb3;">Address: IST Islamabad</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 All Rights Reserved.</span>
+        <span>Scentora &bull; ICT Semester Project &bull; Group 04 (EE 25 B)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/finder.js"></script>
+</body>
+</html>
