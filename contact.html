@@ -84,7 +84,7 @@
 
         <!-- Right: Order Summary & Demonstration Checkout -->
         <aside class="info-stack" data-reveal style="--reveal-delay: 100ms;">
-          <div class="info-box hidden" id="cartSummaryBox">
+          <div class="info-box" id="cartSummaryBox">
             <span class="badge badge-gold" style="margin-bottom: 0.65rem;">Order Summary</span>
             <h3>Demonstration Checkout</h3>
 
@@ -108,6 +108,12 @@
                 <label class="form-label" for="customerName">Recipient Name <span class="required-mark">*</span></label>
                 <input type="text" id="customerName" name="customerName" class="form-control" placeholder="e.g. Hussain Ali Ahmad" required>
                 <span class="error-text" id="customerNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="customerEmail">Email Address <span class="required-mark">*</span></label>
+                <input type="email" id="customerEmail" name="customerEmail" class="form-control" placeholder="e.g. name@example.com" required>
+                <span class="error-text" id="customerEmailError"></span>
               </div>
 
               <div class="form-group">
