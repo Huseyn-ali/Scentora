@@ -1,7 +1,8 @@
 /* ==========================================================================
    Scentora – Shopping Cart & Demo Checkout Script (js/contact.js)
    Renders items from localStorage, supports quantity updates, item removal,
-   live total calculation, empty-cart state, and a demonstration checkout form.
+   live total calculation, empty-cart state, and a demonstration checkout form
+   with Name, Email, and Delivery Location validation.
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -11,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
 function initCartPage() {
   const cartItemsList = document.getElementById("cartItemsList");
   const emptyCartBox = document.getElementById("emptyCartBox");
-  const cartSummaryBox = document.getElementById("cartSummaryBox");
   const cartSubtotalEl = document.getElementById("cartSubtotal");
   const cartTotalEl = document.getElementById("cartTotal");
   const cartItemCountEl = document.getElementById("cartItemCount");
@@ -36,13 +36,11 @@ function initCartPage() {
 
     if (cart.length === 0) {
       if (emptyCartBox) emptyCartBox.classList.remove("hidden");
-      if (cartSummaryBox) cartSummaryBox.classList.add("hidden");
       if (clearCartBtn) clearCartBtn.classList.add("hidden");
       return;
     }
 
     if (emptyCartBox) emptyCartBox.classList.add("hidden");
-    if (cartSummaryBox) cartSummaryBox.classList.remove("hidden");
     if (clearCartBtn) clearCartBtn.classList.remove("hidden");
 
     cart.forEach((entry) => {
@@ -142,9 +140,12 @@ function initCartPage() {
   // Demonstration Checkout validation (strictly client-side demo, no real payment)
   if (checkoutForm) {
     const nameInput = document.getElementById("customerName");
+    const emailInput = document.getElementById("customerEmail");
     const addressInput = document.getElementById("deliveryAddress");
     const nameErr = document.getElementById("customerNameError");
+    const emailErr = document.getElementById("customerEmailError");
     const addrErr = document.getElementById("deliveryAddressError");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     function setErr(el, errEl, msg) {
       if (errEl) errEl.textContent = msg;
@@ -159,6 +160,7 @@ function initCartPage() {
 
     [
       [nameInput, nameErr],
+      [emailInput, emailErr],
       [addressInput, addrErr]
     ].forEach(([el, errEl]) => {
       if (!el) return;
@@ -168,22 +170,21 @@ function initCartPage() {
     checkoutForm.addEventListener("submit", (event) => {
       event.preventDefault();
       setErr(nameInput, nameErr, "");
+      setErr(emailInput, emailErr, "");
       setErr(addressInput, addrErr, "");
 
-      const cart = getCart();
-      if (cart.length === 0) {
-        checkoutStatus.className = "status-banner error show";
-        checkoutStatus.textContent = "Your cart is currently empty. Add at least one fragrance before demo checkout.";
-        return;
-      }
-
       const nameVal = nameInput ? nameInput.value.trim() : "";
+      const emailVal = emailInput ? emailInput.value.trim() : "";
       const addrVal = addressInput ? addressInput.value.trim() : "";
       const paymentRadio = checkoutForm.querySelector('input[name="demoPayment"]:checked');
 
       let valid = true;
       if (nameVal.length < 2) {
         setErr(nameInput, nameErr, "Please enter your full name (at least 2 characters).");
+        valid = false;
+      }
+      if (!emailPattern.test(emailVal)) {
+        setErr(emailInput, emailErr, "Please enter a valid email address (e.g. name@example.com).");
         valid = false;
       }
       if (addrVal.length < 5) {
@@ -194,6 +195,13 @@ function initCartPage() {
       if (!valid) {
         checkoutStatus.className = "status-banner error show";
         checkoutStatus.textContent = "Please complete the highlighted demonstration checkout fields.";
+        return;
+      }
+
+      const cart = getCart();
+      if (cart.length === 0) {
+        checkoutStatus.className = "status-banner error show";
+        checkoutStatus.textContent = "Your cart is currently empty. Add at least one fragrance before placing a demo order.";
         return;
       }
 
@@ -216,7 +224,7 @@ function initCartPage() {
       const details = document.createElement("p");
       details.style.marginTop = "0.45rem";
       details.textContent =
-        `Thank you, ${nameVal}. Your demonstration order for ${orderItemsCount} ` +
+        `Thank you, ${nameVal} (${emailVal}). Your demonstration order for ${orderItemsCount} ` +
         `${orderItemsCount === 1 ? "fragrance" : "fragrances"} ($${orderTotal} via ${paymentLabel}, ` +
         `destination: ${addrVal}) has been simulated locally. No real payment was processed and no data was transmitted.`;
 
