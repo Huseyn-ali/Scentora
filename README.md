@@ -1,204 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Review your selected Scentora fragrances, adjust quantities, remove items, and test our demonstration checkout.">
-  <title>Scentora – Shopping Cart</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add("js-anim-ready");</script>
-</head>
-<body>
-  <!-- Consistent Site Header & Navigation -->
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-logo" aria-label="Scentora Home">
-        <span class="brand-crest">S</span>
-        <span class="brand-text">
-          <span class="brand-name">Scentora</span>
-          <span class="brand-tagline">Find Your Signature.</span>
-        </span>
-      </a>
+# Scentora – Premium Fragrance & Lifestyle Store
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-        &#9776;
-      </button>
+**Tagline:** *Find Your Signature.*
 
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links" id="navMenu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="collections.html">Collections</a></li>
-          <li><a href="finder.html">Fragrance Finder</a></li>
-          <li><a href="story.html">Our Story</a></li>
-          <li><a href="contact.html" class="active">Cart <span class="nav-cart-count">0</span></a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+Scentora is a static multi-page luxury fragrance website built using **HTML5**, **CSS3**, and **Vanilla JavaScript** with no frameworks or backend server required. Developed as an **ICT Semester Project** by **Group 04 (EE 25 B)**, **IST Islamabad**.
 
-  <main>
-    <section class="page-banner">
-      <div class="container">
-        <span class="eyebrow hero-stagger" style="--stagger-delay: 0ms;">Your Selection</span>
-        <h1 class="hero-stagger" style="--stagger-delay: 60ms;">Shopping Cart</h1>
-        <p class="hero-stagger" style="--stagger-delay: 120ms;">
-          Review your chosen Scentora bottles, update quantities, or proceed through our client-side demonstration
-          checkout. Your cart is saved automatically in your browser.
-        </p>
-      </div>
-    </section>
+## Group Members (Group 04 — EE 25 B)
+- **Hussain Ali Ahmad** *(Group Leader)*
+- **Muzamil Nawaz** *(Member 2)*
+- **Fahad Mursleen Joya** *(Member 3)*
 
-    <section class="section">
-      <div class="container contact-layout">
-        <!-- Left: Cart Items List & Empty State -->
-        <div class="form-panel" data-reveal>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap;">
-            <div>
-              <h2 style="font-size: 1.8rem;">Selected Fragrances</h2>
-              <p id="cartItemCount" style="color: var(--text-secondary); font-size: 0.9rem;">0 items</p>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm hidden" id="clearCartBtn">Clear Cart</button>
-          </div>
+## Live Site URL
+- `https://<your-github-username>.github.io/<your-repo-name>/` *(Update after enabling GitHub Pages)*
 
-          <!-- Dynamic Cart Rows -->
-          <div id="cartItemsList" class="cart-list"></div>
+## Website Pages
+1. **Home (`index.html`)** – Editorial perfume hero showcase, brand introduction, featured fragrances with Add to Cart, best-selling collection, and four fragrance categories (`Woody`, `Floral`, `Fresh`, `Oriental`).
+2. **Collections (`collections.html`)** – 8 luxury perfumes with distinct English names, unique scent notes, Add to Cart buttons, category filtering, live search, and a structured HTML product table.
+3. **Fragrance Finder (`finder.html`)** – Interactive quiz using deterministic scoring across family, occasion, and projection to return **one** tailored fragrance recommendation with an Add to Cart option.
+4. **Our Story (`story.html`)** – Brand heritage, three-pillar fragrance philosophy, IST Islamabad location, editorial photography, and four olfactory family cards.
+5. **Cart (`contact.html`)** – Functional `localStorage`-backed shopping cart supporting item display, quantity adjustments, removal, live total calculation, empty-cart state, and a client-side demonstration checkout.
 
-          <!-- Empty Cart State -->
-          <div id="emptyCartBox" class="empty-cart-state">
-            <h3 style="font-size: 1.55rem; margin-bottom: 0.5rem;">Your Cart is Currently Empty</h3>
-            <p style="color: var(--text-secondary); margin-bottom: 1.35rem; max-width: 440px; margin-left: auto; margin-right: auto;">
-              Explore our eight signature fragrances or use the Fragrance Finder to discover a bottle tailored to your style.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-              <a href="collections.html" class="btn btn-primary btn-sm">Explore Collections</a>
-              <a href="finder.html" class="btn btn-secondary btn-sm">Try Fragrance Finder</a>
-            </div>
-          </div>
+## Folder Structure
+```text
+Scentora/
+├── index.html
+├── collections.html
+├── finder.html
+├── story.html
+├── contact.html         # Shopping Cart & Demonstration Checkout page
+├── css/
+│   └── style.css
+├── js/
+│   ├── main.js          # Shared 8-perfume English catalog, localStorage Cart API, nav, reveals, fallback
+│   ├── collections.js   # Renders perfume cards with Add to Cart & filters cards + HTML table
+│   ├── finder.js        # Deterministic scoring engine returning 1 tailored recommendation + Add to Cart
+│   └── contact.js       # Cart UI rendering, quantity/removal controls, and demonstration checkout
+├── images/              # Licensed perfume photographs (JPG) + original SVG fallback
+└── README.md
+```
 
-          <!-- Demonstration Checkout Confirmation Banner -->
-          <div id="checkoutStatusBanner" class="status-banner" role="status" aria-live="polite"></div>
-        </div>
+## Running Locally
+Open `index.html` directly in any modern browser, or start a local static server:
 
-        <!-- Right: Order Summary & Demonstration Checkout -->
-        <aside class="info-stack" data-reveal style="--reveal-delay: 100ms;">
-          <div class="info-box" id="cartSummaryBox">
-            <span class="badge badge-gold" style="margin-bottom: 0.65rem;">Order Summary</span>
-            <h3>Demonstration Checkout</h3>
+```bash
+python -m http.server 8000
+```
+Then visit `http://localhost:8000`.
 
-            <div style="margin-bottom: 1.25rem;">
-              <div class="summary-line">
-                <span>Subtotal</span>
-                <span id="cartSubtotal">$0</span>
-              </div>
-              <div class="summary-line">
-                <span>Gift Packaging</span>
-                <span>Complimentary</span>
-              </div>
-              <div class="summary-line summary-total">
-                <span>Total</span>
-                <span id="cartTotal">$0</span>
-              </div>
-            </div>
+## Image Credits
 
-            <form id="demoCheckoutForm" novalidate>
-              <div class="form-group">
-                <label class="form-label" for="customerName">Recipient Name <span class="required-mark">*</span></label>
-                <input type="text" id="customerName" name="customerName" class="form-control" placeholder="e.g. Hussain Ali Ahmad" required>
-                <span class="error-text" id="customerNameError"></span>
-              </div>
+| File | Source Image Title | Creator | License | Source URL |
+| :--- | :--- | :--- | :--- | :--- |
+| `images/hero-signature-perfume.jpg` | 'Pleasure is the flower that passes; remembrance, the lasting perfume.' | ginnerobot | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | https://www.flickr.com/photos/78011127@N00/4321639567 |
+| `images/perfume-bois-dambre.jpg` | Perfume. Free public domain CC0 | Unknown (Rawpixel) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://www.rawpixel.com/image/6033978/perfume-free-public-domain-cc0-photo |
+| `images/perfume-velours-de-rose.jpg` | Perfume gift white | Unknown (Rawpixel) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://www.rawpixel.com/image/5934342/photo-image-fashion-gift-white |
+| `images/perfume-citrus-neroli-blanc.jpg` | A clear glass bottle partially filled with liquid, featuring a black cap | houseofcleooo | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://wordpress.org/photos/photo/5756876787/ |
+| `images/perfume-oud-imperial.jpg` | Perfume bottles | Unknown (Rawpixel) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://www.rawpixel.com/image/6027555/perfume-bottles-free-public-domain-cc0-photo |
+| `images/perfume-cedre-fumee.jpg` | A sleek, modern perfume bottle stands upright on a soft, quilted white surface | Carlos Moreno | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://wordpress.org/photos/photo/7936ae1623/ |
+| `images/perfume-jasmin-dor.jpg` | Perfume bottles white flower | Unknown (Rawpixel) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://www.rawpixel.com/image/6033727/photo-image-flower-public-domain-plant |
+| `images/perfume-brise-marine.jpg` | Perfume bottle | eivindtjohei | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://www.flickr.com/photos/24693892@N02/3160186124 |
+| `images/perfume-saffron-ebene.jpg` | Perfume Bottles | Vetiver Aromatics | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | https://www.flickr.com/photos/64483003@N02/6782333397 |
+| `images/story-atelier-perfumery.jpg` | Perfume Bottles | Vetiver Aromatics | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | https://www.flickr.com/photos/64483003@N02/6782330983 |
 
-              <div class="form-group">
-                <label class="form-label" for="customerEmail">Email Address <span class="required-mark">*</span></label>
-                <input type="email" id="customerEmail" name="customerEmail" class="form-control" placeholder="e.g. name@example.com" required>
-                <span class="error-text" id="customerEmailError"></span>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="deliveryAddress">Delivery Location <span class="required-mark">*</span></label>
-                <input type="text" id="deliveryAddress" name="deliveryAddress" class="form-control" placeholder="e.g. IST Islamabad" required>
-                <span class="error-text" id="deliveryAddressError"></span>
-              </div>
-
-              <div class="form-group">
-                <span class="form-label">Demo Payment Method</span>
-                <div class="radio-group" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-                  <label class="radio-option">
-                    <input type="radio" name="demoPayment" value="Demo Cash on Delivery" checked>
-                    <span>Cash on Delivery</span>
-                  </label>
-                  <label class="radio-option">
-                    <input type="radio" name="demoPayment" value="Demo Card Preview">
-                    <span>Demo Card</span>
-                  </label>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Place Demo Order</button>
-            </form>
-          </div>
-
-          <div class="info-box">
-            <span class="badge badge-charcoal" style="margin-bottom: 0.65rem;">Store Location</span>
-            <h3>Scentora Studio</h3>
-            <ul class="info-list">
-              <li><strong>Address:</strong> IST Islamabad</li>
-            </ul>
-          </div>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <!-- Consistent Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand-logo" style="margin-bottom: 0.75rem; color: #f7f2ea;">
-            <span class="brand-crest">S</span>
-            <span class="brand-text">
-              <span class="brand-name">Scentora</span>
-              <span class="brand-tagline" style="color: #d8b56c;">Find Your Signature.</span>
-            </span>
-          </a>
-          <p style="color: #c7bfb3; font-size: 0.9rem; max-width: 340px;">
-            Small-batch luxury fragrance store blending fine botanical oils, aged woods, and modern minimalist design.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Explore</h4>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="collections.html">Collections</a></li>
-            <li><a href="finder.html">Fragrance Finder</a></li>
-            <li><a href="story.html">Our Story</a></li>
-            <li><a href="contact.html">Cart</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Project Information</h4>
-          <ul class="footer-links">
-            <li><span style="color: #c7bfb3;">ICT Semester Project</span></li>
-            <li><span style="color: #c7bfb3;">Group 04</span></li>
-            <li><span style="color: #c7bfb3;">EE 25 B</span></li>
-            <li><span style="color: #c7bfb3;">Address: IST Islamabad</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 All Rights Reserved.</span>
-        <span>Scentora &bull; ICT Semester Project &bull; Group 04 (EE 25 B)</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-  <script src="js/contact.js"></script>
-</body>
-</html>
+*Images were cropped, resized and colour-extended for layout. Adaptations of CC BY-SA images are shared under the same CC BY-SA 2.0 license.*
